@@ -1,0 +1,19 @@
+#!/bin/sh
+# 首次启动把 dufs 配成局域网代理订阅文件服务：
+#   - 根目录 /www/sub（与 uhttpd 的 /sub/ 同一目录，文件上传后立即可通过 80 端口订阅）
+#   - 端口 5000，允许上传/删除，不向公网开防火墙
+# 之后可在 LuCI「服务 → Dufs」里继续调整。
+[ -x /usr/bin/dufs ] || exit 0
+
+uci -q get dufs.config >/dev/null 2>&1 || exit 0
+
+uci set dufs.config.enabled='1'
+uci set dufs.config.port='5000'
+uci set dufs.config.serve_path='/www/sub'
+uci set dufs.config.allow_upload='1'
+uci set dufs.config.allow_delete='1'
+uci set dufs.config.allow_all='0'
+uci set dufs.config.internet='0'
+uci commit dufs
+
+exit 0

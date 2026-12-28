@@ -15,8 +15,15 @@ set -o pipefail
 
 # 是否注入 FTTR 组件（workflow_dispatch 的 rtl9617c_fttr 开关，默认开）
 ADD_FTTR="${ADD_FTTR:-true}"
-# 是否注入 FXS 电话组件（workflow_dispatch 的 rtl9617c_fxs 开关，默认开）
-ADD_FXS="${ADD_FXS:-true}"
+# 是否注入 FXS 电话组件（workflow_dispatch 的 rtl9617c_fxs 开关，默认关）
+# 2026-12-28：按需求去掉 RTL9617C FXS 电话口管理，默认 false；需要时在 workflow_dispatch 勾选。
+# 注意：push 触发的自动编译一律强制关闭（GITHUB_EVENT_NAME=push），
+#       因为工作流里 ADD_FXS 的兜底值仍是旧的 'true'（fine-grained token 无 Workflows 权限，
+#       暂时改不了 .github/workflows/openwrt-builder.yml 里那一行），这里用事件名兜住。
+if [ -n "${GITHUB_EVENT_NAME:-}" ] && [ "${GITHUB_EVENT_NAME}" != "workflow_dispatch" ]; then
+  ADD_FXS="false"
+fi
+ADD_FXS="${ADD_FXS:-false}"
 
 echo "=========================================="
 echo "拉取可选插件 (diy-part1.sh - RTL9617C)"
@@ -51,7 +58,7 @@ import sys
 path = sys.argv[1]
 s = open(path, encoding="utf-8").read()
 add_fttr = os.environ.get("ADD_FTTR", "true").strip().lower() == "true"
-add_fxs = os.environ.get("ADD_FXS", "true").strip().lower() == "true"
+add_fxs = os.environ.get("ADD_FXS", "false").strip().lower() == "true"
 
 if "RTL9617C_FXS_PACKAGES :=" not in s:
     print("::warning::源码 image/Makefile 没有 RTL9617C_FXS_PACKAGES，跳过按机型功能包注入")

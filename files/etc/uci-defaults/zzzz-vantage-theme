@@ -1,0 +1,7 @@
+#!/bin/sh
+# 首次启动把 LuCI 主题切到 Vantage（anothaDev/luci-theme-vantage）
+# 说明：Vantage 自带 30_luci-theme-vantage 也会注册并选中自己；这里用排在最后的脚本
+# 再兜一次底，避免被其它按字母序靠后的主题脚本覆盖（文档 "Theme selection on first boot"）。
+uci set luci.main.mediaurlbase='/luci-static/vantage'
+uci commit luci
+exit 0

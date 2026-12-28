@@ -1,0 +1,19 @@
+# 示例骨架：请用你本地编辑好的 Clash 配置整体覆盖本文件。
+# 路由器订阅地址：http://<路由器IP>/sub/clash.yaml
+# 用 dufs 管理页（http://<路由器IP>:5000/）拖拽上传覆盖即可。
+
+mixed-port: 7890
+allow-lan: true
+mode: rule
+log-level: info
+
+proxies: []
+
+proxy-groups:
+  - name: PROXY
+    type: select
+    proxies:
+      - DIRECT
+
+rules:
+  - MATCH,DIRECT

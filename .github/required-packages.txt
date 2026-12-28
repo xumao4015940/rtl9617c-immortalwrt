@@ -5,7 +5,7 @@
 #   !name               → 必须**不**启用（防撞车）
 #   # 开头 / 空行        → 忽略
 #
-# RTL9617C 公共基础包 + frpc + zerotier
+# RTL9617C 公共基础包 + zerotier
 
 # 注：RTL9617C 组件（PON / PE / QoS / IPTV / MultiWAN / 状态挂件）由
 #     workflow_dispatch 的 rtl9617c_* 开关选择，不写进本必选清单；
@@ -13,22 +13,24 @@
 #     rtw89/WFO、FXS 仍由机型 DEVICE_PACKAGES 按硬件能力自动并入。
 
 # ---------------------------------------------------------------
-# for-zhangbin 插件组合
-luci-app-frpc
-frpc
+# for-zhangbin 插件组合（frpc 已于 2026-12-28 停用：config 中已注释，需要时恢复 =y 再补回本清单）
 luci-app-zerotier
 zerotier
+
+# 局域网唤醒 WOL（2026-12-28 新增，自动带入 etherwake）
+luci-app-wol
+luci-i18n-wol-zh-cn
 
 # 硬件转发 / 隧道 / BBR 基础链路
 kmod-nf-flow
 kmod-nft-offload
 kmod-nft-tproxy
-kmod-wireguard
 kmod-tcp-bbr
 
-# 防撞车：不启用 tailscale、Airoha 平台包及与 qos-v2 互斥的 qos v1
+# 防撞车：不启用 tailscale、WireGuard、Airoha 平台包及与 qos-v2 互斥的 qos v1
 !tailscale
 !luci-app-tailscale-community
+!kmod-wireguard
 !luci-app-airoha-npu
 !luci-app-rtl9617c-qos
 
@@ -40,7 +42,12 @@ luci
 uhttpd
 uhttpd-mod-ubus
 luci-mod-system
-luci-theme-argon
+# 主题：Vantage 取代 Argon（2026-12-28）
+!luci-theme-argon
+luci-theme-vantage
+luci-i18n-vantage-theme-zh-cn
+luci-app-vantage
+luci-i18n-vantage-zh-cn
 luci-i18n-base-zh-cn
 luci-i18n-firewall-zh-cn
 luci-i18n-package-manager-zh-cn
@@ -51,7 +58,6 @@ ucode-mod-lua
 !dnsmasq_full_ipset
 dnsmasq
 ip-full
-luci-i18n-frpc-zh-cn
 luci-i18n-zerotier-zh-cn
 luci-app-upnp
 luci-i18n-upnp-zh-cn
@@ -96,8 +102,9 @@ kmod-ip6tables
 kmod-ipt-nat6
 kmod-dummy
 libopenssl-conf
-luci-app-filebrowser
-luci-i18n-filebrowser-zh-cn
+# 共享文件插件只保留 dufs（第 14 节），FileBrowser 2026-12-28 停用
+!luci-app-filebrowser
+!luci-i18n-filebrowser-zh-cn
 ipset
 nftables-json
 !docker
@@ -139,3 +146,10 @@ kmod-nf-ipvs
 kmod-ipt-physdev
 kmod-ipt-extra
 iptables-mod-extra
+
+# ---------------------------------------------------------------
+# 共享文件：dufs（WebDAV 文件服务，替代已停用的 FileBrowser）
+# ---------------------------------------------------------------
+dufs
+luci-app-dufs
+luci-i18n-dufs-zh-cn
