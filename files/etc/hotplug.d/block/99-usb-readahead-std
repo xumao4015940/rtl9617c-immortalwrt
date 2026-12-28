@@ -1,0 +1,15 @@
+#!/bin/sh
+# Linux 6.18 blk_apply_bdi_limits(): ra_pages = max3(default, io_opt*2, 128KiB)
+# JMS567 USB SSD reports io_opt=268431360 (256MiB) -> read_ahead_kb=524280 (~512MiB),
+# far beyond 472MiB RAM and collapsing sequential reads to ~55MiB/s.
+# Clamp pathological values (>1024KiB) back to standard VM_READAHEAD_PAGES=128KiB.
+[ "$ACTION" = "add" ] || exit 0
+for q in /sys/block/sd*/queue/read_ahead_kb; do
+  [ -w "$q" ] || continue
+  cur=$(cat "$q" 2>/dev/null) || continue
+  case "$cur" in
+    ''|*[!0-9]*) continue ;;
+  esac
+  [ "$cur" -gt 1024 ] || continue
+  echo 128 > "$q"
+done

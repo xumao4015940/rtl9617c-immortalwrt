@@ -125,3 +125,17 @@ kmod-ovpn-backports
 # 注：主包由 workflow 的 rtl9617c_iptv_v2 开关选择；WITH_RTP2HTTPD 固定关闭。
 # ---------------------------------------------------------------
 !luci-app-rtl9617c-iptv-v2_WITH_RTP2HTTPD
+
+# ---------------------------------------------------------------
+# U 盘 / extroot / Docker 内核底座（2026-12-28）
+# ---------------------------------------------------------------
+kmod-fs-ext4
+block-mount
+blkid
+lsblk
+e2fsprogs
+kmod-veth
+kmod-nf-ipvs
+kmod-ipt-physdev
+kmod-ipt-extra
+iptables-mod-extra
