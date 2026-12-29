@@ -109,9 +109,8 @@ ipset
 nftables-json
 !docker
 !dockerd
-# Dockerman 界面编进固件（与 luci-base 同版本，避免 fetchInterfaceDump 错配）
-luci-app-dockerman
-luci-i18n-dockerman-zh-cn
+!luci-app-dockerman
+!luci-i18n-dockerman-zh-cn
 !docker-compose
 openwrt-keyring
 ca-bundle
